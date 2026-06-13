@@ -1,0 +1,72 @@
+# ── requirements.txt ──────────────────────────────────────────────────────────
+streamlit>=1.32.0
+pandas>=2.0.0
+numpy>=1.24.0
+plotly>=5.18.0
+openpyxl>=3.1.0
+xlrd>=2.0.1
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# README.md
+# ══════════════════════════════════════════════════════════════════════════════
+
+# 🌾 SSM-iCrop2 Web Application
+
+Python/Streamlit port of SSM-iCrop2 crop simulation model
+(Soltani et al., 2020, Agricultural Systems 182: 102855)
+
+## Project structure
+
+    ssm_icrop2/
+    ├── app.py           ← Streamlit web interface
+    ├── simulator.py     ← Python simulation engine (port of VBA macro)
+    ├── requirements.txt
+    └── README.md
+
+## Installation
+
+    pip install -r requirements.txt
+
+## Run
+
+    streamlit run app.py
+
+## Weather file format
+
+Excel (.xlsx) or CSV with NO header row, columns in this order:
+
+    Column A : year  (integer, e.g. 2020)
+    Column B : doy   (day of year, 1–366)
+    Column C : srad  (solar radiation, MJ m⁻² d⁻¹)
+    Column D : tmax  (maximum temperature, °C)
+    Column E : tmin  (minimum temperature, °C)
+    Column F : rain  (precipitation, mm)
+
+The Tabrizweather.xlsx file that comes with the original model is
+directly compatible.
+
+## Sowing date rules (fix_find)
+
+    0  Fixed sowing date
+    1  5-day rain-free period
+    2  5-day rain-free + avg T > SowTmp
+    3  5-day rain-free + avg T < SowTmp
+    4  Top-layer FTSW1 ≥ SowWat
+    5  Top-layer FTSW1 ≤ SowWat
+    6  Cumulative rain (5-day) ≥ SowWat
+    7  Cumulative rain + avg T < SowTmp
+    91 Bud burst via forcing requirement
+
+## Water management options
+
+    0  Rainfed – soil water balance OFF
+    1  Auto-irrigation when FTSW ≤ threshold
+    2  Rainfed – soil water balance ON
+
+## Reference
+
+Soltani A., Alimagham S.M., Nehbandani A., et al. (2020).
+SSM-iCrop2: A simple model for diverse crop species over large areas.
+Agricultural Systems, 182, 102855.
+https://doi.org/10.1016/j.agsy.2020.102855
